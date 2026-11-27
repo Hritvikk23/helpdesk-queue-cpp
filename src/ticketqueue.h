@@ -25,7 +25,9 @@ public:
     bool isempty();
     int size();
     void print();
-    int search(int id);
+    int search_id(int id, int& wait);
+    int search_name(string name, int& wait);
+    bool remove_id(int id, Ticket& out, int& pos);
 };
 
 #endif

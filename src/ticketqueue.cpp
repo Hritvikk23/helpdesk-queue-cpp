@@ -62,11 +62,46 @@ void ticketqueue::print(){
     cout<<"Total waiting minutes: "<<total<<endl;
 }
 
-int ticketqueue::search(int id){
+int ticketqueue::search_id(int id, int& wait){
     int pos=1;
+    wait =0;
     for(Node* cur = front; cur!=nullptr;cur=cur->next){
         if(cur->data.id==id) return pos;
+        wait += cur->data.minutes_needed;
         pos++;
     }
     return -1;
+}
+int ticketqueue::search_name(string name, int& wait){
+    int pos=1;
+    wait =0;
+    for(Node* cur = front; cur!=nullptr;cur=cur->next){
+        if(cur->data.student_name == name) return pos;
+        wait += cur->data.minutes_needed;
+        pos++;
+    }
+    return -1;
+}
+
+bool ticketqueue::remove_id(int id, Ticket& out, int& pos){
+    Node* prev = nullptr;
+    Node* cur = front;
+    pos =1;
+
+    while(cur != nullptr && cur->data.id !=id){
+        prev = cur;
+        cur = cur->next;
+        pos++;
+    }
+    if (cur==nullptr) return false;
+    if (prev==nullptr) front = cur->next;
+    else prev->next = cur->next;
+
+    if(cur==back) back=prev;
+
+    out = cur->data;
+    delete cur;
+    count--;
+    return true;
+    
 }

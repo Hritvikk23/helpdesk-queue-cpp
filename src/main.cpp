@@ -37,6 +37,47 @@ void serve_ticket(){
     cout <<"Served ticket #"<<t.id<<" "<<t.student_name<<endl;
 }
 
+void search_ticket(){
+    string type;
+    cin>>type;
+    int pos; 
+    int wait;
+
+    if(type=="id"){
+        int id;
+        cin>>id;
+        pos = line.search_id(id,wait);
+    }
+    else if(type=="name"){
+        string name;
+        getline(cin>>ws, name);
+        pos = line.search_name(name,wait);
+    }
+    else{
+        cout<<"Use search id or number"<<endl;  
+        return;
+    }
+    if (pos==-1) cout <<"Ticket not found";
+    else cout<<"Position: "<<pos<<" Estimated wait: "<<wait<<endl;
+}
+
+
+void cancel_ticket(){
+    int id;
+    cin>>id;
+
+    Ticket t;
+    int pos;
+
+    if(!line.remove_id(id,t,pos)){
+        cout<<"Ticket not found"<<endl;
+        return;
+    }
+    history.push({"cancel",t,pos});
+    cout<<"Cancelled ticket: "<<t.id<<" "<<t.student_name<<endl;
+
+}
+
 int main(){
     string cmd;
     while(true){
@@ -51,8 +92,14 @@ int main(){
         else if(cmd=="print"){
             line.print();
         }
+        else if(cmd=="search"){
+            search_ticket();
+        }
         else if(cmd=="quit"){
             break;
+        }
+        else if(cmd == "cancel"){
+            cancel_ticket();
         }
         else{
             cout<<"Unknown command"<<endl;
