@@ -1,5 +1,5 @@
-#define TICKETQUEUE_H
-
+#ifndef ticketqueue_h
+#define ticketqueue_h
 #include "ticket.h"
 using namespace std;
 
@@ -20,7 +20,7 @@ private:
 public:
     ~ticketqueue();
 
-    void enqueue(Ticket& t);
+    void enqueue(Ticket t);
     bool dequeue(Ticket& ot);
     bool isempty();
     int size();
@@ -28,4 +28,5 @@ public:
     int search(int id);
 };
 
+#endif
 

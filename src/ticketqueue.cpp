@@ -1,5 +1,7 @@
 #include "ticketqueue.h"
 #include <iostream>
+
+
 using namespace std;
 
 ticketqueue::~ticketqueue(){
@@ -10,7 +12,7 @@ ticketqueue::~ticketqueue(){
     }
 }
 
-void ticketqueue::enqueue(Ticket& t){
+void ticketqueue::enqueue(Ticket t){
     Node* newnode = new Node;
     newnode->data = t;
 

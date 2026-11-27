@@ -1,6 +1,9 @@
+#ifndef actionstack_h
 #define actionstack_h
-
+#include<iostream>
+#include<string>
 #include "ticket.h"
+using namespace std;
 
 
 class action{
@@ -28,3 +31,5 @@ public:
     bool isempty();
     int size();
 };
+
+#endif
