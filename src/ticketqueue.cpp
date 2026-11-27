@@ -1,6 +1,7 @@
 #include "ticketqueue.h"
 #include <iostream>
-
+#include <fstream>
+#include <sstream>
 
 using namespace std;
 
@@ -103,5 +104,40 @@ bool ticketqueue::remove_id(int id, Ticket& out, int& pos){
     delete cur;
     count--;
     return true;
-    
+
+}
+
+void ticketqueue::insert_at(Ticket t, int pos){
+     if (pos<=1 || front==nullptr){
+        Node* newnode = new Node;
+        newnode->data = t;
+        newnode->next = front;
+        front=newnode;
+        if(back==nullptr) back=newnode;
+        count++;
+        return;
+     }
+     if(pos>count){
+        enqueue(t);
+        return;
+     }
+     Node* prev = front;
+     for(int i=1;i<pos-1;i++){
+        prev = prev->next;
+     }
+     Node* newnode = new Node;
+     newnode->data = t;
+     newnode->next = prev->next;
+     prev->next = newnode;
+     count++;
+}
+
+bool ticketqueue::save(string filename){
+    ofstream file(filename);
+    if(!file) return false;
+    file<<"id,student_name,category,minutes_needed"<<endl;
+    for(Node* cur = front; cur!=nullptr; cur= cur->next){
+        file<<cur->data.id<<" "<<cur->data.student_name<<" "<<cur->data.category<<" "<<cur->data.minutes_needed<<endl;
+    }
+    return true;
 }
