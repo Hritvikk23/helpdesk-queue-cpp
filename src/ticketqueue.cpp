@@ -2,12 +2,6 @@
 #include <iostream>
 using namespace std;
 
-ticketqueue::ticketqueue(){
-    front = nullptr;
-    back = nullptr;
-    count = 0;
-};
-
 ticketqueue::~ticketqueue(){
     while(front !=nullptr){
         Node* temp = front;
@@ -16,8 +10,10 @@ ticketqueue::~ticketqueue(){
     }
 }
 
-void ticketqueue::enqueue(const Ticket& t){
-    Node* newnode = new Node(t);
+void ticketqueue::enqueue(Ticket& t){
+    Node* newnode = new Node;
+    newnode->data = t;
+
     if(back==nullptr){
         front=back=newnode;
     }
@@ -37,31 +33,35 @@ bool ticketqueue::dequeue(Ticket& ot){
     if (front==nullptr) back = nullptr;
     delete temp;
     count--;
-
+    return true;
 }
-bool ticketqueue::isempty() const{
+
+bool ticketqueue::isempty(){
     return count==0;
 }
-int ticketqueue::size() const{
+int ticketqueue::size(){
     return count;
 }
 
-void ticketqueue::print() const{
+void ticketqueue::print(){
     if(isempty()){
         cout<<"queue is empty"<<endl;
         return;
     }
     int pos=1;
-    for(Node*cur = front; cur!=nullptr; cur=cur->next){
-        cout<<pos<<cur->data.get_id()<<" "<<cur->data.get_student_name()<<" "<<cur->data.get_category()<<" "<<cur->data.get_minutes_needed()<<endl;
+    Node* cur = front;
+    while(cur!=nullptr){
+        cout<<pos<<" "<<cur->data.id<<" "<<cur->data.student_name<<" "<<cur->data.category<<" "<<cur->data.minutes_needed<<endl;
+        cur=cur->next;
         pos++; 
     }
+
 }
 
-int ticketqueue::search(int id)const{
+int ticketqueue::search(int id){
     int pos=1;
     for(Node* cur = front; cur!=nullptr;cur=cur->next){
-        if(cur->data.get_id()==id) return pos;
+        if(cur->data.id==id) return pos;
         pos++;
     }
     return -1;
