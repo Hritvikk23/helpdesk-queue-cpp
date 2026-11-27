@@ -51,13 +51,15 @@ void ticketqueue::print(){
         return;
     }
     int pos=1;
+    int total = 0;
     Node* cur = front;
     while(cur!=nullptr){
         cout<<pos<<" "<<cur->data.id<<" "<<cur->data.student_name<<" "<<cur->data.category<<" "<<cur->data.minutes_needed<<endl;
+        total = total+ cur->data.minutes_needed;
         cur=cur->next;
         pos++; 
     }
-
+    cout<<"Total waiting minutes: "<<total<<endl;
 }
 
 int ticketqueue::search(int id){
