@@ -122,23 +122,21 @@ void test_cancel_rear() {
 
     assert(q.remove_id(5, t, pos));
     assert(t.id == 5 && pos == 5);
-    q.enqueue(make(6, 10));   // back must have moved correctly
+    q.enqueue(make(6, 10));   
     check_order(q, {1, 2, 3, 4, 6});
     cout << "cancel rear: passed" << endl;
 }
 
 void test_insert_at() {
     ticketqueue q;
-    fill(q, 3);                    // 1 2 3
+    fill(q, 3);                   
 
-    q.insert_at(make(10, 1), 1);   // front:  10 1 2 3
-    q.insert_at(make(20, 1), 3);   // middle: 10 1 20 2 3
-    q.insert_at(make(30, 1), 6);   // rear:   10 1 20 2 3 30
+    q.insert_at(make(10, 1), 1);   
+    q.insert_at(make(20, 1), 3);   
+    q.insert_at(make(30, 1), 6);   
     check_order(q, {10, 1, 20, 2, 3, 30});
     cout << "insert at: passed" << endl;
 }
-
-// ---------- stack tests ----------
 
 void test_empty_stack() {
     actionstack s;
